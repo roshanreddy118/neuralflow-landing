@@ -38,45 +38,33 @@ export default function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      style={{
-        padding: '100px 24px',
-        background: 'var(--color-bg-secondary)',
-      }}
+      style={{ padding: '100px 24px', background: 'var(--color-bg-secondary)' }}
     >
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <span style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '0.75rem',
-            fontWeight: 600,
-            color: 'var(--color-accent-primary)',
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            display: 'block',
-            marginBottom: 12,
+            fontFamily: 'var(--font-body)', fontSize: '0.75rem', fontWeight: 600,
+            color: 'var(--color-accent-primary)', letterSpacing: '0.1em',
+            textTransform: 'uppercase', display: 'block', marginBottom: 12,
+          }}>FAQ</span>
+          <h2 id="faq-heading" style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
+            fontWeight: 700, color: 'var(--color-text-primary)', letterSpacing: '-0.03em',
           }}>
-            FAQ
-          </span>
-          <h2
-            id="faq-heading"
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-              fontWeight: 700,
-              color: 'var(--color-text-primary)',
-              letterSpacing: '-0.03em',
-            }}
-          >
             Common <span className="text-gradient">Questions</span>
           </h2>
         </div>
 
+        {/*
+          dl > div > dt + dd  is valid HTML per spec.
+          Removed role="region" from <dd> — invalid ARIA on dd element.
+        */}
         <dl style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {FAQS.map((faq, i) => {
             const isOpen = openIndex === i;
             const contentEl = contentRefs.current[i];
-            // Read scrollHeight only when opening — avoids layout thrash on closed items
-            const contentHeight = isOpen && contentEl ? contentEl.scrollHeight : contentEl?.scrollHeight ?? 0;
+            const contentHeight = contentEl ? contentEl.scrollHeight : 0;
 
             return (
               <div
@@ -84,11 +72,9 @@ export default function FAQ() {
                 style={{
                   borderRadius: 12,
                   border: `1px solid ${isOpen ? 'rgba(255,200,1,0.35)' : 'var(--color-border-subtle)'}`,
-                  background: isOpen
-                    ? 'rgba(255,200,1,0.04)'
-                    : 'var(--color-bg-card)',
+                  background: isOpen ? 'rgba(255,200,1,0.04)' : 'var(--color-bg-card)',
                   overflow: 'hidden',
-                  transition: `border-color 350ms ease-in-out, background 350ms ease-in-out`,
+                  transition: 'border-color 350ms ease-in-out, background 350ms ease-in-out',
                 }}
               >
                 <dt>
@@ -98,33 +84,22 @@ export default function FAQ() {
                     id={`faq-question-${i}`}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     style={{
-                      width: '100%',
-                      padding: '20px 24px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 16,
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
+                      width: '100%', padding: '20px 24px',
+                      display: 'flex', alignItems: 'center',
+                      justifyContent: 'space-between', gap: 16,
+                      background: 'none', border: 'none',
+                      cursor: 'pointer', textAlign: 'left',
                     }}
                   >
                     <span style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '0.95rem',
-                      fontWeight: 600,
-                      color: 'var(--color-text-primary)',
-                      lineHeight: 1.4,
+                      fontFamily: 'var(--font-body)', fontSize: '0.95rem',
+                      fontWeight: 600, color: 'var(--color-text-primary)', lineHeight: 1.4,
                     }}>
                       {faq.q}
                     </span>
                     <Image
-                      src="/svgs/chevron-down.svg"
-                      alt=""
-                      aria-hidden="true"
-                      width={18}
-                      height={18}
+                      src="/svgs/chevron-down.svg" alt="" aria-hidden="true"
+                      width={18} height={18}
                       style={{
                         filter: 'invert(85%) sepia(10%) saturate(200%) hue-rotate(100deg)',
                         flexShrink: 0,
@@ -136,7 +111,6 @@ export default function FAQ() {
                 </dt>
                 <dd
                   id={`faq-answer-${i}`}
-                  role="region"
                   aria-labelledby={`faq-question-${i}`}
                   style={{
                     maxHeight: isOpen ? `${contentHeight}px` : '0px',
@@ -150,10 +124,8 @@ export default function FAQ() {
                     style={{ padding: '0 24px 20px' }}
                   >
                     <p style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '0.9rem',
-                      color: 'var(--color-text-secondary)',
-                      lineHeight: 1.7,
+                      fontFamily: 'var(--font-body)', fontSize: '0.9rem',
+                      color: 'var(--color-text-secondary)', lineHeight: 1.7,
                     }}>
                       {faq.a}
                     </p>
@@ -164,38 +136,25 @@ export default function FAQ() {
           })}
         </dl>
 
-        {/* Can't find your answer — scroll to CTA */}
+        {/* Still have questions */}
         <div style={{
-          textAlign: 'center',
-          marginTop: 40,
-          paddingTop: 32,
+          textAlign: 'center', marginTop: 40, paddingTop: 32,
           borderTop: '1px solid var(--color-border-subtle)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 8,
-          flexWrap: 'wrap',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          gap: 8, flexWrap: 'wrap',
         }}>
           <span style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '0.9rem',
-            color: 'var(--color-text-muted)',
+            fontFamily: 'var(--font-body)', fontSize: '0.9rem',
+            color: 'var(--color-text-secondary)',
           }}>
             Still have questions?
           </span>
-          <a
-            href="#contact"
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.9rem',
-              fontWeight: 600,
-              color: '#FFC801',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              transition: `opacity ${175}ms ease-out`,
-            }}
+          <a href="#contact" style={{
+            fontFamily: 'var(--font-body)', fontSize: '0.9rem', fontWeight: 600,
+            color: '#FFC801', textDecoration: 'none',
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            transition: `opacity ${175}ms ease-out`,
+          }}
             onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.opacity = '0.75')}
             onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.opacity = '1')}
           >

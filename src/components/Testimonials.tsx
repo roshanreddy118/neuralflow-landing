@@ -238,7 +238,7 @@ export default function Testimonials() {
           </button>
 
           {/* Dot indicators */}
-          <div role="tablist" aria-label="Testimonial slides" style={{ display: 'flex', gap: 8 }}>
+          <div role="tablist" aria-label="Testimonial slides" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {TESTIMONIALS.map((_, i) => (
               <button
                 key={i}
@@ -248,15 +248,31 @@ export default function Testimonials() {
                 onClick={() => setCurrent(i)}
                 style={{
                   width: i === current ? 24 : 8,
-                  height: 8,
+                  height: 24,                    /* min touch target 24px */
+                  minWidth: 24,                  /* ensure tappable area */
+                  padding: 0,
                   borderRadius: 4,
                   border: 'none',
                   cursor: 'pointer',
-                  background: i === current ? '#FFC801' : 'var(--color-border)',
+                  background: i === current ? '#FFC801' : 'rgba(255,200,1,0.2)',
                   transition: `width ${350}ms ease-in-out, background ${175}ms ease-out`,
-                  padding: 0,
+                  position: 'relative',
                 }}
-              />
+              >
+                {/* Visual pill inside the touch target */}
+                <span style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: i === current ? 24 : 8,
+                  height: 8,
+                  borderRadius: 4,
+                  background: i === current ? '#FFC801' : 'rgba(255,200,1,0.4)',
+                  transition: `width ${350}ms ease-in-out, background ${175}ms ease-out`,
+                  display: 'block',
+                }} />
+              </button>
             ))}
           </div>
 

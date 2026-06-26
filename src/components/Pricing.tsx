@@ -256,9 +256,10 @@ export default function Pricing() {
                       fontSize: '0.65rem',
                       padding: '2px 6px',
                       borderRadius: 4,
-                      background: 'rgba(255,153,50,0.2)',
+                      background: 'rgba(255,153,50,0.25)',
                       color: '#FF9932',
-                      fontWeight: 700,
+                      fontWeight: 800,
+                      border: '1px solid rgba(255,153,50,0.4)',
                     }}>
                       −20%
                     </span>

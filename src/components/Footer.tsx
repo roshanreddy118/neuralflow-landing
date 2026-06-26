@@ -113,7 +113,7 @@ export default function Footer() {
                 {col.links.map(({ label, href }) => (
                   <li key={label}>
                     <a
-                      href={href ?? undefined}
+                      href={href ?? '#'}
                       onClick={href ? undefined : (e) => e.preventDefault()}
                       style={{
                         fontFamily: 'var(--font-body)',
@@ -156,7 +156,7 @@ export default function Footer() {
             {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((item) => (
               <a
                 key={item}
-                href={undefined}
+                href="#"
                 onClick={(e) => e.preventDefault()}
                 style={{
                   fontFamily: 'var(--font-body)',
