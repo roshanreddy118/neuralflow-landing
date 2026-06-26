@@ -140,17 +140,16 @@ export default function Testimonials() {
                 gap: 6,
                 padding: '5px 12px',
                 borderRadius: 8,
-                background: `${item.accentColor}15`,
-                border: `1px solid ${item.accentColor}30`,
+                background: item.accentColor,
                 alignSelf: 'flex-start',
               }}>
                 <Image src="/svgs/arrow-trending-up.svg" alt="" aria-hidden="true" width={12} height={12}
-                  style={{ filter: 'invert(1)', opacity: 0.8 }} />
+                  style={{ filter: 'brightness(0)', opacity: 1 }} />
                 <span style={{
                   fontFamily: 'var(--font-heading)',
                   fontSize: '0.7rem',
                   fontWeight: 700,
-                  color: item.accentColor,
+                  color: '#172B36',
                   letterSpacing: '0.03em',
                 }}>
                   {item.metric}
