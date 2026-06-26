@@ -48,13 +48,17 @@ export default function Footer() {
               AI-driven data automation platform. Build intelligent pipelines at any scale.
             </p>
             <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
-              <a href="#" aria-label="NeuralFlow on GitHub" style={{ color: 'var(--color-text-muted)', transition: `color 175ms ease-out` }}
+              <a href="#" aria-label="NeuralFlow on GitHub"
+                onClick={(e) => e.preventDefault()}
+                style={{ color: 'var(--color-text-muted)', transition: `color 175ms ease-out`, cursor: 'default' }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-accent-primary)')}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-text-muted)')}>
                 <Image src="/svgs/link.svg" alt="" width={16} height={16} aria-hidden="true"
                   style={{ filter: 'invert(0.6)' }} />
               </a>
-              <a href="#" aria-label="NeuralFlow docs" style={{ color: 'var(--color-text-muted)', transition: `color 175ms ease-out` }}
+              <a href="#" aria-label="NeuralFlow docs"
+                onClick={(e) => e.preventDefault()}
+                style={{ color: 'var(--color-text-muted)', transition: `color 175ms ease-out`, cursor: 'default' }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-accent-primary)')}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-text-muted)')}>
                 <Image src="/svgs/search.svg" alt="" width={16} height={16} aria-hidden="true"
@@ -67,15 +71,30 @@ export default function Footer() {
           {[
             {
               heading: 'Product',
-              links: ['Features', 'Pricing', 'Changelog', 'Roadmap'],
+              links: [
+                { label: 'Features',   href: '#features' },
+                { label: 'Pricing',    href: '#pricing' },
+                { label: 'Changelog',  href: null },
+                { label: 'Roadmap',    href: null },
+              ],
             },
             {
               heading: 'Developers',
-              links: ['Documentation', 'API Reference', 'SDKs', 'Status'],
+              links: [
+                { label: 'Documentation', href: null },
+                { label: 'API Reference', href: null },
+                { label: 'SDKs',          href: null },
+                { label: 'Status',        href: null },
+              ],
             },
             {
               heading: 'Company',
-              links: ['About', 'Blog', 'Careers', 'Contact'],
+              links: [
+                { label: 'About',    href: null },
+                { label: 'Blog',     href: null },
+                { label: 'Careers',  href: null },
+                { label: 'Contact',  href: '#contact' },
+              ],
             },
           ].map((col) => (
             <nav key={col.heading} aria-label={`${col.heading} links`}>
@@ -91,21 +110,23 @@ export default function Footer() {
                 {col.heading}
               </h3>
               <ul role="list" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {col.links.map((link) => (
-                  <li key={link}>
+                {col.links.map(({ label, href }) => (
+                  <li key={label}>
                     <a
-                      href="#"
+                      href={href ?? undefined}
+                      onClick={href ? undefined : (e) => e.preventDefault()}
                       style={{
                         fontFamily: 'var(--font-body)',
                         fontSize: '0.875rem',
                         color: 'var(--color-text-muted)',
                         textDecoration: 'none',
                         transition: `color 175ms ease-out`,
+                        cursor: href ? 'pointer' : 'default',
                       }}
                       onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-text-primary)')}
                       onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-text-muted)')}
                     >
-                      {link}
+                      {label}
                     </a>
                   </li>
                 ))}
@@ -135,13 +156,15 @@ export default function Footer() {
             {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((item) => (
               <a
                 key={item}
-                href="#"
+                href={undefined}
+                onClick={(e) => e.preventDefault()}
                 style={{
                   fontFamily: 'var(--font-body)',
                   fontSize: '0.8rem',
                   color: 'var(--color-text-muted)',
                   textDecoration: 'none',
                   transition: `color 175ms ease-out`,
+                  cursor: 'default',
                 }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-text-secondary)')}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-text-muted)')}
