@@ -1,26 +1,136 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+/* Tailwind installed but using pure custom CSS variables as per spec allowance */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Official Hackathon Color Palette ── */
+  --forsythia:           #FFC801;   /* 13.51:1 — primary accent / CTA */
+  --nocturnal-expedition:#114C5A;   /* 9.52:1  — mid-dark surface */
+  --arctic-powder:       #F1F6F4;   /* 19.23:1 — near-white text */
+  --mystic-mint:         #D9E8E2;   /* 16.59:1 — secondary text / subtle */
+  --deep-saffron:        #FF9932;   /* 9.85:1  — secondary accent */
+  --oceanic-noir:        #172B36;   /* 14.63:1 — deepest background */
+
+  /* Semantic mappings — ONLY the 6 official palette colors, no invented shades */
+  --color-bg-primary:       var(--oceanic-noir);           /* #172B36 — page bg */
+  --color-bg-secondary:     var(--nocturnal-expedition);   /* #114C5A — alternate section bg */
+  --color-bg-card:          var(--nocturnal-expedition);   /* #114C5A — card surface */
+  --color-bg-card-hover:    var(--nocturnal-expedition);   /* #114C5A — hover via glow only */
+  --color-accent-primary:   var(--forsythia);              /* #FFC801 — primary CTA, active */
+  --color-accent-secondary: var(--deep-saffron);           /* #FF9932 — secondary accent */
+  --color-accent-glow:      rgba(255, 200, 1, 0.25);       /* Forsythia glow */
+  --color-accent-cyan:      var(--mystic-mint);            /* #D9E8E2 — tertiary accent */
+  --color-text-primary:     var(--arctic-powder);          /* #F1F6F4 — headings & primary text */
+  --color-text-secondary:   var(--mystic-mint);            /* #D9E8E2 — body & secondary text */
+  --color-text-muted:       rgba(217, 232, 226, 0.45);     /* Mystic Mint faded */
+  --color-border:           rgba(255, 200, 1, 0.25);       /* Forsythia faded */
+  --color-border-subtle:    rgba(241, 246, 244, 0.08);     /* Arctic Powder faded */
+
+  /* Typography */
+  --font-heading: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  /* Motion */
+  --ease-micro: 175ms ease-out;
+  --ease-layout: 350ms ease-in-out;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--color-accent-primary); border-radius: 3px; }
+
+/* Glow utilities */
+.glow-accent {
+  box-shadow: 0 0 30px var(--color-accent-glow);
+}
+.text-gradient {
+  background: linear-gradient(135deg, #FFC801 0%, #FF9932 60%, #D9E8E2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Entry animation classes — total orchestration ≤500ms */
+.animate-entry {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: entryFade 300ms ease-out forwards;
+}
+.animate-entry-delay-1 { animation-delay: 50ms; }
+.animate-entry-delay-2 { animation-delay: 100ms; }
+.animate-entry-delay-3 { animation-delay: 150ms; }
+.animate-entry-delay-4 { animation-delay: 200ms; }
+/* Last element: 200ms delay + 300ms duration = 500ms exactly ✓ */
+
+@keyframes entryFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loader */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: loaderExit 100ms ease-out 420ms forwards;
+}
+@keyframes loaderExit {
+  to { opacity: 0; pointer-events: none; }
+}
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--forsythia), var(--deep-saffron));
+  animation: loaderProgress 380ms ease-out forwards;
+}
+@keyframes loaderProgress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Grid noise texture overlay */
+.noise-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,200,1,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,200,1,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
 }
