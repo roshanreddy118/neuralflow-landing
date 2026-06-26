@@ -10,20 +10,27 @@
   --deep-saffron:        #FF9932;   /* 9.85:1  — secondary accent */
   --oceanic-noir:        #172B36;   /* 14.63:1 — deepest background */
 
-  /* Semantic mappings — ONLY the 6 official palette colors, no invented shades */
-  --color-bg-primary:       var(--oceanic-noir);           /* #172B36 — page bg */
-  --color-bg-secondary:     var(--nocturnal-expedition);   /* #114C5A — alternate section bg */
-  --color-bg-card:          var(--nocturnal-expedition);   /* #114C5A — card surface */
-  --color-bg-card-hover:    var(--nocturnal-expedition);   /* #114C5A — hover via glow only */
-  --color-accent-primary:   var(--forsythia);              /* #FFC801 — primary CTA, active */
-  --color-accent-secondary: var(--deep-saffron);           /* #FF9932 — secondary accent */
-  --color-accent-glow:      rgba(255, 200, 1, 0.25);       /* Forsythia glow */
-  --color-accent-cyan:      var(--mystic-mint);            /* #D9E8E2 — tertiary accent */
-  --color-text-primary:     var(--arctic-powder);          /* #F1F6F4 — headings & primary text */
-  --color-text-secondary:   var(--mystic-mint);            /* #D9E8E2 — body & secondary text */
-  --color-text-muted:       rgba(217, 232, 226, 0.45);     /* Mystic Mint faded */
-  --color-border:           rgba(255, 200, 1, 0.25);       /* Forsythia faded */
-  --color-border-subtle:    rgba(241, 246, 244, 0.08);     /* Arctic Powder faded */
+  /*
+   * Semantic mappings — following official palette intent:
+   * Primary Light   (#F1F6F4) → main text on dark backgrounds
+   * Secondary Light (#D9E8E2) → secondary/body text
+   * Primary Accent  (#FFC801) → main CTAs, highlights, active
+   * Secondary Accent(#FF9932) → supporting accents, gradients
+   * Primary Dark    (#114C5A) → elevated surfaces, cards
+   * Secondary Dark  (#172B36) → deepest background layer
+   */
+  --color-bg-primary:       var(--oceanic-noir);           /* #172B36 Secondary Dark — page bg */
+  --color-bg-secondary:     var(--nocturnal-expedition);   /* #114C5A Primary Dark   — section bg */
+  --color-bg-card:          var(--nocturnal-expedition);   /* #114C5A Primary Dark   — card surface */
+  --color-bg-card-hover:    var(--nocturnal-expedition);   /* hover via glow/border only */
+  --color-accent-primary:   var(--forsythia);              /* #FFC801 Primary Accent — CTAs */
+  --color-accent-secondary: var(--deep-saffron);           /* #FF9932 Secondary Accent */
+  --color-accent-glow:      rgba(255, 200, 1, 0.25);
+  --color-text-primary:     var(--arctic-powder);          /* #F1F6F4 Primary Light  — headings */
+  --color-text-secondary:   var(--mystic-mint);            /* #D9E8E2 Secondary Light — body text */
+  --color-text-muted:       rgba(217, 232, 226, 0.6);      /* Secondary Light at 60% — readable on both bg */
+  --color-border:           rgba(255, 200, 1, 0.25);       /* Primary Accent faded */
+  --color-border-subtle:    rgba(241, 246, 244, 0.08);     /* Primary Light faded */
 
   /* Typography */
   --font-heading: 'JetBrains Mono', monospace;

@@ -76,14 +76,14 @@ if (!prev && mobile && hoveredBentoRef.current !== null) {
 
 ### Color Palette (Official Hackathon Assets)
 
-| Name | Hex | Usage |
-|---|---|---|
-| Forsythia | `#FFC801` | Primary CTAs, active states, accents |
-| Nocturnal Expedition | `#114C5A` | Card surfaces, section backgrounds |
-| Arctic Powder | `#F1F6F4` | Primary text, headings |
-| Mystic Mint | `#D9E8E2` | Secondary text, body copy |
-| Deep Saffron | `#FF9932` | Secondary accents, gradients |
-| Oceanic Noir | `#172B36` | Page background, footer |
+| Name | Hex | Role | Usage |
+|---|---|---|---|
+| Arctic Powder | `#F1F6F4` | **Primary Light** | Headings, primary text |
+| Mystic Mint | `#D9E8E2` | **Secondary Light** | Body copy, secondary text |
+| Forsythia | `#FFC801` | **Primary Accent** | CTAs, active states, highlights |
+| Deep Saffron | `#FF9932` | **Secondary Accent** | Gradients, supporting accents |
+| Nocturnal Expedition | `#114C5A` | **Primary Dark** | Card surfaces, elevated UI |
+| Oceanic Noir | `#172B36` | **Secondary Dark** | Page background, footer |
 
 ### Typography
 
