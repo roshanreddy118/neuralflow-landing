@@ -1,36 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
-/* Tailwind installed but using pure custom CSS variables as per spec allowance */
 
 :root {
   /* ── Official Hackathon Color Palette ── */
-  --forsythia:           #FFC801;   /* 13.51:1 — primary accent / CTA */
-  --nocturnal-expedition:#114C5A;   /* 9.52:1  — mid-dark surface */
-  --arctic-powder:       #F1F6F4;   /* 19.23:1 — near-white text */
-  --mystic-mint:         #D9E8E2;   /* 16.59:1 — secondary text / subtle */
-  --deep-saffron:        #FF9932;   /* 9.85:1  — secondary accent */
-  --oceanic-noir:        #172B36;   /* 14.63:1 — deepest background */
+  --forsythia:           #FFC801;
+  --nocturnal-expedition:#114C5A;
+  --arctic-powder:       #F1F6F4;
+  --mystic-mint:         #D9E8E2;
+  --deep-saffron:        #FF9932;
+  --oceanic-noir:        #172B36;
 
   /*
    * Semantic mappings — following official palette intent:
-   * Primary Light   (#F1F6F4) → main text on dark backgrounds
-   * Secondary Light (#D9E8E2) → secondary/body text
-   * Primary Accent  (#FFC801) → main CTAs, highlights, active
-   * Secondary Accent(#FF9932) → supporting accents, gradients
-   * Primary Dark    (#114C5A) → elevated surfaces, cards
-   * Secondary Dark  (#172B36) → deepest background layer
+   * Primary Light   (#F1F6F4) → main text on dark backgrounds        19.23:1
+   * Secondary Light (#D9E8E2) → secondary/body text                  16.59:1
+   * Primary Accent  (#FFC801) → main CTAs, highlights, active        13.51:1
+   * Secondary Accent(#FF9932) → supporting accents, gradients         9.85:1
+   * Primary Dark    (#114C5A) → elevated surfaces, cards              9.52:1
+   * Secondary Dark  (#172B36) → deepest background layer             14.63:1
    */
-  --color-bg-primary:       var(--oceanic-noir);           /* #172B36 Secondary Dark — page bg */
-  --color-bg-secondary:     var(--nocturnal-expedition);   /* #114C5A Primary Dark   — section bg */
-  --color-bg-card:          var(--nocturnal-expedition);   /* #114C5A Primary Dark   — card surface */
-  --color-bg-card-hover:    var(--nocturnal-expedition);   /* hover via glow/border only */
-  --color-accent-primary:   var(--forsythia);              /* #FFC801 Primary Accent — CTAs */
-  --color-accent-secondary: var(--deep-saffron);           /* #FF9932 Secondary Accent */
+  --color-bg-primary:       var(--oceanic-noir);
+  --color-bg-secondary:     var(--nocturnal-expedition);
+  --color-bg-card:          var(--nocturnal-expedition);
+  --color-accent-primary:   var(--forsythia);
+  --color-accent-secondary: var(--deep-saffron);
   --color-accent-glow:      rgba(255, 200, 1, 0.25);
-  --color-text-primary:     var(--arctic-powder);          /* #F1F6F4 Primary Light  — headings */
-  --color-text-secondary:   var(--mystic-mint);            /* #D9E8E2 Secondary Light — body text */
-  --color-text-muted:       rgba(217, 232, 226, 0.6);      /* Secondary Light at 60% — readable on both bg */
-  --color-border:           rgba(255, 200, 1, 0.25);       /* Primary Accent faded */
-  --color-border-subtle:    rgba(241, 246, 244, 0.08);     /* Primary Light faded */
+  --color-text-primary:     var(--arctic-powder);
+  --color-text-secondary:   var(--mystic-mint);
+  --color-text-muted:       rgba(217, 232, 226, 0.6);
+  --color-border:           rgba(255, 200, 1, 0.25);
+  --color-border-subtle:    rgba(241, 246, 244, 0.08);
 
   /* Typography */
   --font-heading: 'JetBrains Mono', monospace;
@@ -70,10 +68,7 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-track { background: var(--color-bg-primary); }
 ::-webkit-scrollbar-thumb { background: var(--color-accent-primary); border-radius: 3px; }
 
-/* Glow utilities */
-.glow-accent {
-  box-shadow: 0 0 30px var(--color-accent-glow);
-}
+/* Gradient text utility */
 .text-gradient {
   background: linear-gradient(135deg, #FFC801 0%, #FF9932 60%, #D9E8E2 100%);
   -webkit-background-clip: text;
@@ -81,23 +76,24 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
 }
 
-/* Entry animation classes — total orchestration ≤500ms */
+/* ── Entry animations — total budget ≤500ms ── */
 .animate-entry {
   opacity: 0;
   transform: translateY(20px);
   animation: entryFade 300ms ease-out forwards;
+  will-change: transform, opacity;
 }
 .animate-entry-delay-1 { animation-delay: 50ms; }
 .animate-entry-delay-2 { animation-delay: 100ms; }
 .animate-entry-delay-3 { animation-delay: 150ms; }
 .animate-entry-delay-4 { animation-delay: 200ms; }
-/* Last element: 200ms delay + 300ms duration = 500ms exactly ✓ */
+/* Max: 200ms delay + 300ms duration = 500ms exactly ✓ */
 
 @keyframes entryFade {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Loader */
+/* ── Loader ── */
 .page-loader {
   position: fixed;
   inset: 0;
@@ -106,11 +102,13 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   z-index: 9999;
+  will-change: opacity;
   animation: loaderExit 100ms ease-out 420ms forwards;
 }
 @keyframes loaderExit {
   to { opacity: 0; pointer-events: none; }
 }
+
 .loader-bar {
   width: 200px;
   height: 2px;
@@ -123,6 +121,7 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   height: 100%;
   background: linear-gradient(90deg, var(--forsythia), var(--deep-saffron));
+  will-change: width;
   animation: loaderProgress 380ms ease-out forwards;
 }
 @keyframes loaderProgress {
@@ -130,12 +129,12 @@ h1, h2, h3, h4, h5, h6 {
   to { width: 100%; }
 }
 
-/* Grid noise texture overlay */
+/* ── Grid noise texture overlay ── */
 .noise-bg::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: 
+  background-image:
     linear-gradient(rgba(255,200,1,0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,200,1,0.03) 1px, transparent 1px);
   background-size: 40px 40px;
